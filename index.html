@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Access</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: monospace;
+    background: black;
+    color: #0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* COMMON BOX */
+.box {
+    background: rgba(0,0,0,0.9);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #0f0;
+    width: 320px;
+    text-align: center;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background: black;
+    border: 1px solid #0f0;
+    color: #0f0;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 10px;
+    background: #0f0;
+    border: none;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* CARD */
+.card {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #001100, #003300);
+    box-shadow: 0 0 15px #0f0;
+    text-align: left;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+    <h2>LOGIN ACCESS</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">ENTER</button>
+    <div id="msg"></div>
+</div>
+
+<!-- CARD DASHBOARD -->
+<div class="box hidden" id="cardBox">
+    <h2>CARD DETAILS</h2>
+
+    <div class="card">
+        <p><b>Card Number:</b> <span id="cardNumber">**** **** **** 1234</span></p>
+        <p><b>Expiry:</b> <span id="expiry">**/**</span></p>
+        <p><b>CVV:</b> <span id="cvv">***</span></p>
+    </div>
+
+    <button onclick="toggleDetails()">SHOW / HIDE DETAILS</button>
+</div>
+
+<script>
+let visible = false;
+
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+    let msg = document.getElementById("msg");
+
+    if(user === "prasannaC25" && pass === "2580") {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("cardBox").classList.remove("hidden");
+    } else {
+        msg.innerHTML = "ACCESS DENIED";
+        msg.style.color = "red";
+    }
+}
+
+function toggleDetails() {
+    let number = document.getElementById("cardNumber");
+    let expiry = document.getElementById("expiry");
+    let cvv = document.getElementById("cvv");
+
+    if(!visible) {
+        number.innerHTML = "4937 2420 2263 4339";
+        expiry.innerHTML = "04/29";
+        cvv.innerHTML = "586";
+        visible = true;
+    } else {
+        number.innerHTML = "**** **** **** 1234";
+        expiry.innerHTML = "**/**";
+        cvv.innerHTML = "***";
+        visible = false;
+    }
+}
+</script>
+
+</body>
+</html>
