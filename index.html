@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Secure Access</title>
+<title>Aurora Secure System</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
@@ -13,135 +14,216 @@
 }
 
 body{
-    font-family: monospace;
-    background:#000;
-    color:#00ff66;
+    font-family:monospace;
+    background:#050816;
+    overflow:hidden;
+    min-height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    min-height:100vh;
-    overflow:hidden;
+    color:white;
 }
 
-body::before{
-    content:"";
+/* AURORA BACKGROUND */
+
+.aurora{
     position:absolute;
-    width:500px;
-    height:500px;
-    background:#00ff66;
-    filter:blur(180px);
-    opacity:0.12;
+    width:100%;
+    height:100%;
+    overflow:hidden;
     z-index:-1;
 }
 
+.light{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:0.5;
+    animation:move 12s infinite alternate ease-in-out;
+}
+
+.light1{
+    width:350px;
+    height:350px;
+    background:#00ff99;
+    top:-100px;
+    left:-120px;
+}
+
+.light2{
+    width:320px;
+    height:320px;
+    background:#00ccff;
+    bottom:-120px;
+    right:-100px;
+}
+
+.light3{
+    width:250px;
+    height:250px;
+    background:#8a2be2;
+    top:40%;
+    left:40%;
+}
+
+@keyframes move{
+    from{transform:translateY(-20px) translateX(-20px);}
+    to{transform:translateY(20px) translateX(20px);}
+}
+
+/* BOX */
+
 .box{
-    width:340px;
-    background:rgba(0,0,0,0.92);
-    border:1px solid #00ff66;
-    border-radius:18px;
-    padding:25px;
-    box-shadow:0 0 25px #00ff66;
-    text-align:center;
-    animation:fadeIn 0.7s ease;
+    width:370px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    border-radius:24px;
+    padding:28px;
+    box-shadow:0 0 35px rgba(0,255,200,0.2);
 }
 
 h2{
-    margin-bottom:20px;
+    text-align:center;
+    margin-bottom:22px;
+    font-size:26px;
     letter-spacing:2px;
-    text-shadow:0 0 10px #00ff66;
+    background:linear-gradient(90deg,#00ff99,#00ccff,#8a2be2);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
 }
+
+/* INPUT */
 
 input{
     width:100%;
-    padding:12px;
+    padding:14px;
     margin:10px 0;
-    border-radius:10px;
-    border:1px solid #00ff66;
-    background:#000;
-    color:#00ff66;
+    border:none;
     outline:none;
-    transition:0.3s;
+    border-radius:14px;
+    background:rgba(255,255,255,0.08);
+    color:white;
 }
 
 input:focus{
-    box-shadow:0 0 10px #00ff66;
+    box-shadow:0 0 15px #00ffcc;
 }
+
+/* BUTTONS */
 
 button{
     width:100%;
-    padding:12px;
-    margin-top:12px;
+    padding:13px;
     border:none;
-    border-radius:10px;
-    background:#00ff66;
+    border-radius:14px;
+    margin-top:18px;
+    background:linear-gradient(90deg,#00ff99,#00ccff);
     color:#000;
     font-weight:bold;
     cursor:pointer;
-    transition:0.3s;
-    font-size:15px;
 }
 
 button:hover{
     transform:scale(1.03);
-    box-shadow:0 0 15px #00ff66;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+    margin-top:18px;
+}
+
+/* CARD */
+
+.card{
+    width:100%;
+    height:220px;
+    border-radius:22px;
+    padding:22px;
+    background:linear-gradient(
+    135deg,
+    rgba(0,255,153,0.18),
+    rgba(0,204,255,0.18),
+    rgba(138,43,226,0.18));
+    border:1px solid rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+}
+
+.card-number{
+    font-size:23px;
+    letter-spacing:3px;
+    margin-bottom:38px;
+}
+
+.bottom{
+    display:flex;
+    justify-content:space-between;
+}
+
+.label{
+    font-size:11px;
+    opacity:0.7;
+}
+
+.value{
+    font-size:15px;
+    margin-top:4px;
+}
+
+/* INFO */
+
+.info{
+    margin-top:12px;
+}
+
+.info p{
+    margin:14px 0;
+    padding:12px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.05);
+    font-size:14px;
+}
+
+/* HIDDEN */
+
+.hidden{display:none;}
+
+.blur{
+    filter:blur(6px);
+    user-select:none;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
 }
 
 #msg{
+    text-align:center;
     margin-top:12px;
-    font-size:14px;
+    color:#ff4d4d;
 }
 
-.card{
-    margin-top:20px;
-    padding:20px;
-    border-radius:18px;
-    background:linear-gradient(135deg,#001100,#003300);
-    box-shadow:0 0 20px #00ff66;
-    text-align:left;
-    animation:glow 2s infinite alternate;
-}
-
-.card p{
-    margin:10px 0;
-    font-size:14px;
-    line-height:1.5;
-}
-
-.hidden{
-    display:none;
-}
-
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:translateY(20px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-@keyframes glow{
-    from{
-        box-shadow:0 0 10px #00ff66;
-    }
-    to{
-        box-shadow:0 0 25px #00ff66;
-    }
-}
 </style>
 </head>
 
 <body>
 
+<div class="aurora">
+    <div class="light light1"></div>
+    <div class="light light2"></div>
+    <div class="light light3"></div>
+</div>
+
 <!-- LOGIN -->
-<div class="box" id="loginBox">
+<div class="box" id="loginPage">
 
-    <h2>LOGIN ACCESS</h2>
+    <h2>AURORA LOGIN</h2>
 
-    <input type="text" id="username" placeholder="Username">
-
+    <input id="username" placeholder="Username">
     <input type="password" id="password" placeholder="Password">
 
     <button onclick="login()">ENTER SYSTEM</button>
@@ -150,95 +232,106 @@ button:hover{
 
 </div>
 
-<!-- CARD PANEL -->
-<div class="box hidden" id="cardBox">
+<!-- CARD PAGE -->
+<div class="box hidden" id="cardPage">
 
-    <h2>SECURE CARD DETAILS</h2>
+    <h2>CARD DETAILS</h2>
 
     <div class="card">
 
-        <p><b>Card Holder Name:</b> Prasanna Sapkota</p>
+        <div class="card-number blur secure">
+            4937 2420 2263 4339
+        </div>
 
-        <p><b>Nationality:</b> Nepali</p>
+        <div class="bottom">
 
-        <hr style="margin:15px 0;border-color:#00ff66;">
+            <div>
+                <div class="label">CVV</div>
+                <div class="value blur secure">586</div>
+            </div>
 
-        <p><b>Card Number:</b> 
-        <span id="cardNumber">**** **** **** 1234</span></p>
+            <div>
+                <div class="label">EXPIRES</div>
+                <div class="value blur secure">04/29</div>
+            </div>
 
-        <p><b>Expiry:</b> 
-        <span id="expiry">**/**</span></p>
-
-        <p><b>CVV:</b> 
-        <span id="cvv">***</span></p>
-
-        <hr style="margin:15px 0;border-color:#00ff66;">
-
-        <p><b>Address Detail:</b> panauti, kavre</p>
-
-        <p><b>Address 2:</b> panauti-3</p>
-
-        <p><b>Province / State:</b> Bagmati</p>
-
-        <p><b>City:</b> panauti</p>
-
-        <p><b>Postal Code:</b> 45209</p>
+        </div>
 
     </div>
 
-    <button onclick="toggleDetails()">SHOW / HIDE DETAILS</button>
+    <div class="actions">
+
+        <button onclick="toggleCard()">UNHIDE</button>
+        <button onclick="openHolder()">HOLDER DETAILS</button>
+
+    </div>
+
+</div>
+
+<!-- HOLDER PAGE -->
+<div class="box hidden" id="holderPage">
+
+    <h2>HOLDER DETAILS</h2>
+
+    <div class="info">
+
+        <p><b>Name:</b> <span class="blur secure2">Prasanna Sapkota</span></p>
+        <p><b>Nation/Nationality:</b> <span class="blur secure2">Nepal / Nepali</span></p>
+        <p><b>Address:</b> <span class="blur secure2">Panauti, Kavre</span></p>
+        <p><b>Address 2:</b> <span class="blur secure2">Panauti-3</span></p>
+        <p><b>Province:</b> <span class="blur secure2">Bagmati</span></p>
+        <p><b>City:</b> <span class="blur secure2">Panauti</span></p>
+        <p><b>Postal Code:</b> <span class="blur secure2">45209</span></p>
+
+    </div>
+
+    <div class="actions">
+
+        <button onclick="toggleHolder()">UNHIDE</button>
+        <button onclick="backCard()">BACK</button>
+
+    </div>
 
 </div>
 
 <script>
 
-let visible = false;
-
 function login(){
 
-    let user = document.getElementById("username").value;
-    let pass = document.getElementById("password").value;
-    let msg = document.getElementById("msg");
+    let u = document.getElementById("username").value;
+    let p = document.getElementById("password").value;
 
-    if(user === "prasannaC25" && pass === "2580"){
-
-        document.getElementById("loginBox").classList.add("hidden");
-
-        document.getElementById("cardBox").classList.remove("hidden");
-
+    if(u==="9748303931" && p==="2580"){
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("cardPage").classList.remove("hidden");
     }else{
-
-        msg.innerHTML = "ACCESS DENIED";
-        msg.style.color = "red";
-
+        document.getElementById("msg").innerText = "ACCESS DENIED";
     }
 }
 
-function toggleDetails(){
+function toggleCard(){
+    document.querySelectorAll(".secure").forEach(e=>{
+        e.classList.toggle("blur");
+    });
+}
 
-    let number = document.getElementById("cardNumber");
-    let expiry = document.getElementById("expiry");
-    let cvv = document.getElementById("cvv");
+function openHolder(){
+    document.getElementById("cardPage").classList.add("hidden");
+    document.getElementById("holderPage").classList.remove("hidden");
+}
 
-    if(!visible){
+function backCard(){
+    document.getElementById("holderPage").classList.add("hidden");
+    document.getElementById("cardPage").classList.remove("hidden");
+}
 
-        number.innerHTML = "4937 2420 2263 4339";
-        expiry.innerHTML = "04/29";
-        cvv.innerHTML = "586";
-
-        visible = true;
-
-    }else{
-
-        number.innerHTML = "**** **** **** 1234";
-        expiry.innerHTML = "**/**";
-        cvv.innerHTML = "***";
-
-        visible = false;
-    }
+function toggleHolder(){
+    document.querySelectorAll(".secure2").forEach(e=>{
+        e.classList.toggle("blur");
+    });
 }
 
 </script>
 
 </body>
-</html>
+                                </html>
