@@ -2,336 +2,124 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aurora Secure System</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>My Card</title>
 <style>
+:root{color-scheme:light dark;--bg:#eef1f8;--panel:#fff;--ink:#131a3a;--line:#c9d0e4;--accent:#1d35c9}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1126;--panel:#171d3b;--ink:#eef0fb;--line:#343c66;--accent:#5b73ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;padding:24px 16px}
+main{max-width:400px;margin:auto}
+h1{font-size:1.6rem;margin:0 0 16px}
+[hidden]{display:none!important}
+.panel{background:var(--panel);padding:20px;border-radius:14px;margin-bottom:16px}
+label{display:block;font-size:.85rem;margin-bottom:12px}
+input{display:block;width:100%;margin-top:4px;padding:11px;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px}
+button{width:100%;padding:12px;margin-top:8px;font:inherit;font-weight:600;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{aspect-ratio:1.586;border-radius:18px;padding:7%;margin-bottom:8px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 105% -10%,#4d7cff 0 30%,transparent 31%),linear-gradient(135deg,#0b1456,#1d35c9);box-shadow:0 14px 30px #0b145655}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chip{width:44px;height:33px;border-radius:7px;background:repeating-linear-gradient(0deg,transparent 0 10px,#8a6a20 10px 11px),linear-gradient(135deg,#f7e3a1,#c79c3d)}
+.num{font-size:clamp(1.05rem,5.6vw,1.45rem);letter-spacing:.08em;font-variant-numeric:tabular-nums;white-space:nowrap}
+small{display:block;font-size:.65rem;opacity:.75}
+#msg{min-height:1.4em;font-size:.9rem}
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+html,body{height:100%}
+body{padding:0;background:radial-gradient(circle at 100% 0,#3b5bff 0,transparent 45%),radial-gradient(circle at 0 100%,#7a2cf0 0,transparent 45%),#080b22;color:#fff;color-scheme:dark}
+main{min-height:100%;min-height:100dvh;max-width:440px;display:flex;flex-direction:column;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+h1{font-size:2.2rem;text-align:center;margin-bottom:8px}
+#msg{text-align:center}
+.panel{background:#ffffff14;border:1px solid #ffffff2e;border-radius:24px;padding:24px;backdrop-filter:blur(16px)}
+label{font-size:.95rem}
+input{color:#fff;border-color:#ffffff40;background:#00000033;border-radius:14px;padding:15px}
+button{min-height:52px;border-radius:14px;margin-top:12px;background:#fff;color:#111a55}
+button.alt{color:#fff;border-color:#ffffff55;background:#ffffff12}
+.card{container-type:inline-size;width:100%;padding:6.5cqw;margin-bottom:20px;border:1px solid #ffffff33;box-shadow:0 24px 60px #0009;background:radial-gradient(circle at 105% -10%,#8b5cff 0 32%,transparent 33%),radial-gradient(circle at -5% 115%,#00b8d9 0 25%,transparent 26%),linear-gradient(135deg,#101a6b,#2438d6)}
+.card strong{font-size:6cqw}
+.card .num{font-size:6.6cqw;text-align:center}
+.card span{font-size:3.8cqw}
+.card small{font-size:2.8cqw}
+.chip{width:13cqw;height:10cqw}
+@media(orientation:landscape) and (max-height:500px){h1{display:none}.card{max-width:75vh;margin-inline:auto}}
 
-body{
-    font-family:monospace;
-    background:#050816;
-    overflow:hidden;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    color:white;
-}
-
-/* AURORA BACKGROUND */
-
-.aurora{
-    position:absolute;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    z-index:-1;
-}
-
-.light{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(120px);
-    opacity:0.5;
-    animation:move 12s infinite alternate ease-in-out;
-}
-
-.light1{
-    width:350px;
-    height:350px;
-    background:#00ff99;
-    top:-100px;
-    left:-120px;
-}
-
-.light2{
-    width:320px;
-    height:320px;
-    background:#00ccff;
-    bottom:-120px;
-    right:-100px;
-}
-
-.light3{
-    width:250px;
-    height:250px;
-    background:#8a2be2;
-    top:40%;
-    left:40%;
-}
-
-@keyframes move{
-    from{transform:translateY(-20px) translateX(-20px);}
-    to{transform:translateY(20px) translateX(20px);}
-}
-
-/* BOX */
-
-.box{
-    width:370px;
-    background:rgba(255,255,255,0.06);
-    border:1px solid rgba(255,255,255,0.12);
-    backdrop-filter:blur(18px);
-    border-radius:24px;
-    padding:28px;
-    box-shadow:0 0 35px rgba(0,255,200,0.2);
-}
-
-h2{
-    text-align:center;
-    margin-bottom:22px;
-    font-size:26px;
-    letter-spacing:2px;
-    background:linear-gradient(90deg,#00ff99,#00ccff,#8a2be2);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-}
-
-/* INPUT */
-
-input{
-    width:100%;
-    padding:14px;
-    margin:10px 0;
-    border:none;
-    outline:none;
-    border-radius:14px;
-    background:rgba(255,255,255,0.08);
-    color:white;
-}
-
-input:focus{
-    box-shadow:0 0 15px #00ffcc;
-}
-
-/* BUTTONS */
-
-button{
-    width:100%;
-    padding:13px;
-    border:none;
-    border-radius:14px;
-    margin-top:18px;
-    background:linear-gradient(90deg,#00ff99,#00ccff);
-    color:#000;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-button:hover{
-    transform:scale(1.03);
-}
-
-.actions{
-    display:flex;
-    gap:8px;
-    margin-top:18px;
-}
-
-/* CARD */
-
-.card{
-    width:100%;
-    height:220px;
-    border-radius:22px;
-    padding:22px;
-    background:linear-gradient(
-    135deg,
-    rgba(0,255,153,0.18),
-    rgba(0,204,255,0.18),
-    rgba(138,43,226,0.18));
-    border:1px solid rgba(255,255,255,0.15);
-    backdrop-filter:blur(15px);
-}
-
-.card-number{
-    font-size:23px;
-    letter-spacing:3px;
-    margin-bottom:38px;
-}
-
-.bottom{
-    display:flex;
-    justify-content:space-between;
-}
-
-.label{
-    font-size:11px;
-    opacity:0.7;
-}
-
-.value{
-    font-size:15px;
-    margin-top:4px;
-}
-
-/* INFO */
-
-.info{
-    margin-top:12px;
-}
-
-.info p{
-    margin:14px 0;
-    padding:12px;
-    border-radius:12px;
-    background:rgba(255,255,255,0.05);
-    font-size:14px;
-}
-
-/* HIDDEN */
-
-.hidden{display:none;}
-
-.blur{
-    filter:blur(6px);
-    user-select:none;
-}
-
-/* ANIMATION */
-
-@keyframes fadeIn{
-    from{opacity:0;transform:translateY(20px);}
-    to{opacity:1;transform:translateY(0);}
-}
-
-#msg{
-    text-align:center;
-    margin-top:12px;
-    color:#ff4d4d;
-}
-
+.flip{display:grid;perspective:1200px;margin-bottom:8px;cursor:pointer}
+.flip .card{grid-area:1/1;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s;border-radius:4.5cqw;text-align:left}
+.flip .front{background:repeating-linear-gradient(115deg,#ffffff0a 0 1px,transparent 1px 4px),linear-gradient(120deg,transparent 35%,#ffffff26 48%,transparent 60%),linear-gradient(135deg,#05070f,#17246b 55%,#3a1d7a)}
+.flip .back{transform:rotateY(180deg);justify-content:flex-start;padding:7cqw 0}
+.flip.on .front{transform:rotateY(-180deg)}.flip.on .back{transform:none}
+.row.start{justify-content:flex-start}
+.chip{border-radius:2cqw;border:1px solid #8a6a20;background:linear-gradient(90deg,transparent 32%,#7d5f1c 32% 33.5%,transparent 33.5% 66%,#7d5f1c 66% 67.500%,transparent 67.500%),repeating-linear-gradient(0deg,transparent 0 30%,#7d5f1c 30% 33%),linear-gradient(135deg,#fff0b8,#c99a32 50%,#f3d97f)}
+.wave{width:8cqw;height:8cqw}
+.emb{font-family:"OCR A Std","Courier New",monospace;font-weight:700;color:#e9ecf5;text-shadow:0 1px 0 #fff6,0 -1px 0 #0008,1px 2px 2px #000a}
+.flip .num{letter-spacing:.04em;font-size:6.2cqw}
+.stripe{height:13cqw;background:#050505}
+.sign{display:flex;margin:6cqw 7cqw 1cqw;height:10cqw;align-items:center;color:#111;background:#fff}
+.sign i{flex:1;height:100%;background:repeating-linear-gradient(-8deg,#eee 0 4px,#cfd3e6 4px 6px)}
+.sign span{padding:0 4cqw;font-style:italic;font-weight:700;font-size:5cqw}
+.back small{margin-right:8cqw;text-align:right}
+@media(prefers-reduced-motion:reduce){.flip .card{transition:none}}
 </style>
 </head>
-
 <body>
-
-<div class="aurora">
-    <div class="light light1"></div>
-    <div class="light light2"></div>
-    <div class="light light3"></div>
-</div>
-
-<!-- LOGIN -->
-<div class="box" id="loginPage">
-
-    <h2>AURORA LOGIN</h2>
-
-    <input id="username" placeholder="Username">
-    <input type="password" id="password" placeholder="Password">
-
-    <button onclick="login()">ENTER SYSTEM</button>
-
-    <div id="msg"></div>
-
-</div>
-
-<!-- CARD PAGE -->
-<div class="box hidden" id="cardPage">
-
-    <h2>CARD DETAILS</h2>
-
-    <div class="card">
-
-        <div class="card-number blur secure">
-            4937 2420 2263 4339
-        </div>
-
-        <div class="bottom">
-
-            <div>
-                <div class="label">CVV</div>
-                <div class="value blur secure">586</div>
-            </div>
-
-            <div>
-                <div class="label">EXPIRES</div>
-                <div class="value blur secure">04/29</div>
-            </div>
-
-        </div>
-
+<main>
+<h1>My Card</h1>
+<p id="msg" role="status"></p>
+<form id="auth" class="panel">
+  <label>Username<input id="user" required autocomplete="username"></label>
+  <label>Password<input id="pass" type="password" required autocomplete="current-password"></label>
+  <button id="go">Login</button>
+</form>
+<section id="app" hidden>
+  <div class="flip" id="flip" role="button" tabindex="0" aria-label="Flip card">
+    <div class="card front">
+      <div class="row"><strong id="cb"></strong><span>Virtual</span></div>
+      <div class="row start"><div class="chip"></div>
+        <svg class="wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8q3 4 0 8M10.5 5.500q5 6.500 0 13M15 3q7 9 0 18"/></svg></div>
+      <div class="num emb" id="cn"></div>
+      <div class="row emb"><div><small>Card holder</small><span id="ch"></span></div><div><small>Valid thru</small><span id="ce"></span></div></div>
     </div>
-
-    <div class="actions">
-
-        <button onclick="toggleCard()">UNHIDE</button>
-        <button onclick="openHolder()">HOLDER DETAILS</button>
-
+    <div class="card back">
+      <div class="stripe"></div>
+      <div class="sign"><i></i><span id="cv">•••</span></div>
+      <small>CVV</small>
     </div>
-
-</div>
-
-<!-- HOLDER PAGE -->
-<div class="box hidden" id="holderPage">
-
-    <h2>HOLDER DETAILS</h2>
-
-    <div class="info">
-
-        <p><b>Name:</b> <span class="blur secure2">Prasanna Sapkota</span></p>
-        <p><b>Nation/Nationality:</b> <span class="blur secure2">Nepal / Nepali</span></p>
-        <p><b>Address:</b> <span class="blur secure2">Panauti, Kavre</span></p>
-        <p><b>Address 2:</b> <span class="blur secure2">Panauti-3</span></p>
-        <p><b>Province:</b> <span class="blur secure2">Bagmati</span></p>
-        <p><b>City:</b> <span class="blur secure2">Panauti</span></p>
-        <p><b>Postal Code:</b> <span class="blur secure2">45209</span></p>
-
-    </div>
-
-    <div class="actions">
-
-        <button onclick="toggleHolder()">UNHIDE</button>
-        <button onclick="backCard()">BACK</button>
-
-    </div>
-
-</div>
-
+  </div>
+  <button id="show" class="alt">Show details</button>
+  <button id="lock" class="alt">Logout</button>
+</section>
+</main>
+<script id="data" type="application/json">{"salt": "v4upeAC/yjqoNc3ASduJLA==", "iv": "tTJSroIigYoVH5AS", "data": "mQuHuo+23y84/9dLw8LhEQTvOnAHa3ztJ8wkGvWyx0mvHB6Nfi7q/JYFFaHG9ljCGYKqzhTuw9bz8Jr245ZJ4Sw+JOh+wGPahRPy0JlQsaWu3CbkF68fCgiU/pUCBFQmJlUwi9F+6PHhhbcxJMyHYA1alEbLhdeQYTPQUxTscN6faA=="}</script>
 <script>
-
-function login(){
-
-    let u = document.getElementById("username").value;
-    let p = document.getElementById("password").value;
-
-    if(u==="9748303931" && p==="2580"){
-        document.getElementById("loginPage").classList.add("hidden");
-        document.getElementById("cardPage").classList.remove("hidden");
-    }else{
-        document.getElementById("msg").innerText = "ACCESS DENIED";
-    }
+const $=id=>document.getElementById(id);
+let vault=JSON.parse($('data').textContent);
+const say=t=>$('msg').textContent=t;
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function derive(u,p,s){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(JSON.stringify([u,p])),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 }
-
-function toggleCard(){
-    document.querySelectorAll(".secure").forEach(e=>{
-        e.classList.toggle("blur");
-    });
+$('auth').onsubmit=async e=>{
+  e.preventDefault();say('Working…');
+  try{
+    const key=await derive($('user').value.trim(),$('pass').value,un(vault.salt));
+    const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:un(vault.iv)},key,un(vault.data));
+    open_(JSON.parse(new TextDecoder().decode(d)));say('');
+  }catch(x){say('Wrong username or password.')}
+};
+function open_(c){
+  const mask='•••• •••• •••• '+c.number.slice(-4);
+  $('cb').textContent=c.bank;$('cn').textContent=mask;$('ch').textContent=c.holder.toUpperCase();$('ce').textContent=c.exp;
+  $('auth').reset();$('auth').hidden=true;$('app').hidden=false;
+  $('show').onclick=()=>{const h=$('cn').textContent===mask;$('cn').textContent=h?c.number.replace(/(.{4})/g,'$1 ').trim():mask;$('cv').textContent=h?c.cvv:'•••';$('show').textContent=h?'Hide details':'Show details'};
+  setTimeout(()=>location.reload(),120000);
 }
-
-function openHolder(){
-    document.getElementById("cardPage").classList.add("hidden");
-    document.getElementById("holderPage").classList.remove("hidden");
-}
-
-function backCard(){
-    document.getElementById("holderPage").classList.add("hidden");
-    document.getElementById("cardPage").classList.remove("hidden");
-}
-
-function toggleHolder(){
-    document.querySelectorAll(".secure2").forEach(e=>{
-        e.classList.toggle("blur");
-    });
-}
-
+const turn=()=>$('flip').classList.toggle('on');
+$('flip').onclick=turn;
+$('flip').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}};
+$('lock').onclick=()=>location.reload();
 </script>
-
 </body>
-                                </html>
+</html>
